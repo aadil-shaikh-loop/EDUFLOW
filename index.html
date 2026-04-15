@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>EduFlow — Modern Learning Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* All existing styles remain the same - keeping them compact for brevity */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0c0e14; --bg-card: #13161f; --bg-elevated: #1a1e2a; --bg-input: #1e2330;
+      --border: rgba(255,255,255,0.07); --border-hover: rgba(255,255,255,0.14);
+      --accent: #7c6aff; --accent-2: #3ecfcf; --accent-glow: rgba(124,106,255,0.25);
+      --accent-2-glow: rgba(62,207,207,0.2); --gold: #f5c842; --gold-glow: rgba(245,200,66,0.2);
+      --success: #2dd4a0; --danger: #ff5f6d; --text: #e8eaf0; --text-muted: #7a7f96;
+      --text-dim: #4a4f66; --radius: 18px; --radius-sm: 10px; --radius-xs: 6px;
+      --font-display: 'Syne', sans-serif; --font-body: 'DM Sans', sans-serif;
+      --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); min-height: 100vh; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 99px; }
+    .navbar { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(1rem, 4vw, 2.5rem); height: 68px; background: rgba(12,14,20,0.82); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); gap: 1rem; }
+    .logo { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+    .logo-icon { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: #fff; flex-shrink: 0; }
+    .logo-text { background: linear-gradient(90deg, var(--text), var(--text-muted)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .nav-links { display: flex; gap: 0.25rem; align-items: center; }
+    .nav-link { font-family: var(--font-body); font-size: 0.88rem; font-weight: 500; color: var(--text-muted); padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; transition: all var(--transition); white-space: nowrap; }
+    .nav-link:hover { color: var(--text); background: var(--bg-elevated); }
+    .nav-link.active { color: var(--accent); background: rgba(124,106,255,0.12); }
+    .nav-actions { display: flex; gap: 0.6rem; align-items: center; flex-shrink: 0; }
+    .btn { font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; border: none; border-radius: 99px; cursor: pointer; padding: 0.6rem 1.4rem; transition: all var(--transition); display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #5b4cff); color: #fff; box-shadow: 0 4px 20px var(--accent-glow); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px var(--accent-glow); filter: brightness(1.08); }
+    .btn-ghost { background: var(--bg-elevated); color: var(--text-muted); border: 1px solid var(--border); }
+    .btn-ghost:hover { color: var(--text); border-color: var(--border-hover); background: var(--bg-card); }
+    .btn-outline { background: transparent; color: var(--accent); border: 1.5px solid rgba(124,106,255,0.4); }
+    .btn-outline:hover { background: rgba(124,106,255,0.1); border-color: var(--accent); }
+    .btn:disabled { opacity: 0.4; pointer-events: none; }
+    .btn-done { background: rgba(45,212,160,0.12); color: var(--success); border: 1px solid rgba(45,212,160,0.3); pointer-events: none; }
+    .container { max-width: 1320px; margin: 0 auto; padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2.5rem); }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 1rem; animation: fadeIn 0.2s ease; }
+    .modal-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; padding: clamp(1.75rem, 5vw, 2.5rem); width: 100%; max-width: 420px; box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px var(--border); animation: slideUp 0.3s cubic-bezier(0.34, 1.4, 0.64, 1); }
+    .modal-box h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.4rem; letter-spacing: -0.02em; }
+    .modal-box p.hint { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.75rem; line-height: 1.5; }
+    .input-group { margin-bottom: 0.9rem; }
+    .input-group input { width: 100%; background: var(--bg-input); border: 1.5px solid var(--border); border-radius: 12px; padding: 0.85rem 1.1rem; font-family: var(--font-body); font-size: 0.95rem; color: var(--text); transition: all var(--transition); outline: none; }
+    .input-group input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .input-group input::placeholder { color: var(--text-dim); }
+    .hide { display: none !important; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes sectionIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .section { animation: sectionIn 0.35s ease forwards; }
+    .hero { background: linear-gradient(135deg, #15182a 0%, #1a1e33 60%, #0e1320 100%); border: 1px solid var(--border); border-radius: 24px; padding: clamp(2rem, 5vw, 3rem) clamp(1.5rem, 5vw, 2.5rem); margin-bottom: 2rem; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 300px; height: 300px; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%); pointer-events: none; }
+    .hero::after { content: ''; position: absolute; bottom: -40px; left: 30%; width: 200px; height: 200px; background: radial-gradient(circle, var(--accent-2-glow) 0%, transparent 70%); pointer-events: none; }
+    .hero-label { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(124,106,255,0.15); border: 1px solid rgba(124,106,255,0.25); border-radius: 99px; padding: 0.3rem 0.85rem; font-size: 0.78rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.5rem; line-height: 1.2; }
+    .hero p { color: var(--text-muted); font-size: 0.95rem; max-width: 480px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.6rem; transition: all var(--transition); position: relative; overflow: hidden; }
+    .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--stat-color, var(--accent)); opacity: 0.6; }
+    .stat-card:hover { transform: translateY(-3px); border-color: var(--border-hover); }
+    .stat-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.04); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 0.9rem; }
+    .stat-value { font-family: var(--font-display); font-size: 1.9rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-bottom: 0.35rem; }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+    .section-header { display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
+    .section-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
+    .section-count { font-size: 0.78rem; color: var(--text-dim); background: var(--bg-elevated); border: 1px solid var(--border); padding: 0.2rem 0.6rem; border-radius: 99px; }
+    .course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem; }
+    .course-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: all var(--transition); display: flex; flex-direction: column; }
+    .course-card:hover { transform: translateY(-5px); border-color: var(--border-hover); box-shadow: 0 16px 48px rgba(0,0,0,0.35); }
+    .course-thumb { height: 160px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .course-thumb-bg { position: absolute; inset: 0; }
+    .course-thumb-icon { position: relative; z-index: 1; width: 60px; height: 60px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; transition: transform var(--transition); }
+    .course-card:hover .course-thumb-icon { transform: scale(1.08); }
+    .course-progress-bar-thin { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.08); }
+    .course-progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.5s ease; }
+    .course-body { padding: 1.3rem; flex: 1; display: flex; flex-direction: column; }
+    .course-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.55rem; }
+    .course-instructor { font-size: 0.78rem; color: var(--accent); font-weight: 600; }
+    .course-lessons-count { font-size: 0.75rem; color: var(--text-dim); }
+    .course-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.5rem; line-height: 1.3; }
+    .course-description { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem; flex: 1; }
+    .course-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .progress-text { font-size: 0.8rem; color: var(--text-muted); }
+    .progress-text strong { color: var(--accent); }
+    .breadcrumb { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .back-btn { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.84rem; font-weight: 600; color: var(--text-muted); background: var(--bg-card); border: 1px solid var(--border); padding: 0.45rem 1rem; border-radius: 99px; cursor: pointer; transition: all var(--transition); }
+    .back-btn:hover { color: var(--text); border-color: var(--border-hover); transform: translateX(-3px); }
+    .breadcrumb-sep { color: var(--text-dim); font-size: 0.8rem; }
+    .breadcrumb-current { font-size: 0.84rem; color: var(--text-muted); max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fab-back { position: fixed; bottom: 28px; right: 28px; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #5b4cff); color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: 0 8px 28px var(--accent-glow); transition: all var(--transition); z-index: 200; opacity: 0; transform: scale(0.7) translateY(10px); pointer-events: none; }
+    .fab-back.visible { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }
+    .fab-back:hover { transform: scale(1.1) translateY(-2px); box-shadow: 0 12px 40px var(--accent-glow); }
+    .player-layout { display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem; align-items: start; }
+    @media (max-width: 900px) { .player-layout { grid-template-columns: 1fr; } }
+    .video-wrap { background: #000; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); margin-bottom: 1.25rem; }
+    video { width: 100%; display: block; }
+    .lesson-meta { margin-bottom: 1.25rem; }
+    .lesson-meta h2 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+    .lesson-meta p { font-size: 0.85rem; color: var(--text-muted); }
+    .lesson-nav { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .lesson-sidebar { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .sidebar-header { padding: 1.1rem 1.3rem; border-bottom: 1px solid var(--border); }
+    .sidebar-header h3 { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.35rem; }
+    .sidebar-progress-bar { height: 4px; background: var(--bg-elevated); border-radius: 99px; overflow: hidden; }
+    .sidebar-progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; transition: width 0.5s ease; }
+    .lesson-item { padding: 0.9rem 1.3rem; border-bottom: 1px solid var(--border); cursor: pointer; transition: background var(--transition); display: flex; align-items: center; gap: 0.75rem; }
+    .lesson-item:last-child { border-bottom: none; }
+    .lesson-item:hover { background: var(--bg-elevated); }
+    .lesson-item.active { background: rgba(124,106,255,0.08); }
+    .lesson-check { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--text-dim); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; flex-shrink: 0; transition: all var(--transition); }
+    .lesson-item.completed .lesson-check { background: var(--success); border-color: var(--success); color: #fff; }
+    .lesson-item.active .lesson-check { border-color: var(--accent); color: var(--accent); }
+    .lesson-text { flex: 1; min-width: 0; }
+    .lesson-name { font-size: 0.84rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lesson-item.completed .lesson-name { color: var(--text-muted); }
+    .lesson-dur { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.15rem; }
+    .cert-card { background: linear-gradient(135deg, #1c1a10, #221f0e); border: 1px solid rgba(245,200,66,0.2); border-radius: 20px; padding: 2rem; text-align: center; position: relative; overflow: hidden; }
+    .cert-card::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 200px; height: 200px; background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%); }
+    .cert-icon { font-size: 2.8rem; color: var(--gold); margin-bottom: 0.75rem; display: block; position: relative; }
+    .cert-card h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
+    .cert-card p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.8rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; margin-top: 0.75rem; }
+    .badge-gold { background: rgba(245,200,66,0.12); color: var(--gold); border: 1px solid rgba(245,200,66,0.25); }
+    .badge-success { background: rgba(45,212,160,0.12); color: var(--success); border: 1px solid rgba(45,212,160,0.25); }
+    .in-progress-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 0.6rem; cursor: pointer; transition: all var(--transition); }
+    .in-progress-row:hover { border-color: var(--border-hover); background: var(--bg-elevated); }
+    .in-progress-row .row-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .in-progress-row .row-info { flex: 1; min-width: 0; }
+    .in-progress-row .row-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .progress-mini { display: flex; align-items: center; gap: 0.6rem; }
+    .progress-mini-bar { flex: 1; height: 4px; background: var(--bg-elevated); border-radius: 99px; overflow: hidden; }
+    .progress-mini-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; }
+    .progress-mini-pct { font-size: 0.75rem; color: var(--text-dim); white-space: nowrap; }
+    .auth-gate { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100vh - 100px); text-align: center; padding: 2rem; }
+    .auth-gate-icon { width: 80px; height: 80px; border-radius: 24px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #fff; margin-bottom: 1.5rem; box-shadow: 0 16px 48px var(--accent-glow); }
+    .auth-gate h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -0.04em; margin-bottom: 0.75rem; }
+    .auth-gate h1 span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .auth-gate p { color: var(--text-muted); font-size: 1rem; max-width: 420px; line-height: 1.6; margin-bottom: 2rem; }
+    .empty-state { background: var(--bg-card); border: 1px dashed var(--border); border-radius: var(--radius); padding: 3rem 2rem; text-align: center; color: var(--text-muted); }
+    .empty-state i { font-size: 2.5rem; color: var(--text-dim); margin-bottom: 1rem; display: block; }
+    .empty-state h3 { font-family: var(--font-display); font-weight: 700; margin-bottom: 0.5rem; }
+    .empty-state p { font-size: 0.88rem; }
+    .thumb-purple { background: linear-gradient(135deg, #2a1f5e, #1a1535); }
+    .thumb-teal { background: linear-gradient(135deg, #0f3440, #0a2030); }
+    .thumb-green { background: linear-gradient(135deg, #0a3020, #061e14); }
+    .thumb-orange { background: linear-gradient(135deg, #3d2010, #251208); }
+    .thumb-rose { background: linear-gradient(135deg, #4a1e3c, #2c1024); }
+    .thumb-indigo { background: linear-gradient(135deg, #1e2a5e, #10183a); }
+    .thumb-amber { background: linear-gradient(135deg, #3d2a0f, #241a08); }
+    .thumb-slate { background: linear-gradient(135deg, #1e2a3a, #121c28); }
+    @media (max-width: 640px) { .stats-grid { grid-template-columns: 1fr 1fr; } .course-grid { grid-template-columns: 1fr; } .nav-links { display: none; } .fab-back { bottom: 16px; right: 16px; width: 46px; height: 46px; font-size: 1rem; } }
+    @media (max-width: 380px) { .stats-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <nav class="navbar">
+    <div class="logo"><div class="logo-icon"><i class="fas fa-graduation-cap"></i></div><span class="logo-text">EduFlow</span></div>
+    <div class="nav-links" id="navLinks">
+      <span class="nav-link active" data-page="dashboard">Dashboard</span>
+      <span class="nav-link" data-page="courses">Courses</span>
+      <span class="nav-link" data-page="certificates">Certificates</span>
+    </div>
+    <div class="nav-actions">
+      <button id="authNavBtn" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+      <button id="logoutNavBtn" class="btn btn-ghost hide"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </nav>
+  <button id="floatingBackBtn" class="fab-back" title="Go Back"><i class="fas fa-arrow-left"></i></button>
+  <div class="container" id="mainContent">
+    <div id="authRequired" class="auth-gate">
+      <div class="auth-gate-icon"><i class="fas fa-graduation-cap"></i></div>
+      <h1>Learn Without <span>Limits</span></h1>
+      <p>Sign in to access your personalized learning dashboard, track progress, and earn certificates.</p>
+      <button id="ctaAuthBtn" class="btn btn-primary" style="padding: 0.8rem 2.2rem; font-size: 1rem;">Get Started Free <i class="fas fa-arrow-right"></i></button>
+    </div>
+    <div id="dashboardContent" class="hide section"></div>
+  </div>
+</div>
+
+<script>
+  const THUMB_CLASSES = ['thumb-purple','thumb-teal','thumb-green','thumb-orange','thumb-rose','thumb-indigo','thumb-amber','thumb-slate'];
+  const ICON_COLORS = ['#7c6aff','#3ecfcf','#2dd4a0','#f5c842','#ff7eb3','#6c5ce7','#ffb347','#48cae4'];
+
+  const MASTER_COURSES = [
+    { id:1, title:"Web Development Bootcamp", instructor:"Sarah Johnson", description:"Master HTML, CSS, JavaScript, React, and Node.js", icon:"fa-code", thumb:0,
+      lessons:[{title:"HTML Fundamentals",duration:"15:30",completed:false},{title:"CSS Styling Mastery",duration:"22:45",completed:false},{title:"JavaScript Essentials",duration:"35:20",completed:false},{title:"React Basics",duration:"28:15",completed:false},{title:"Node.js & Express",duration:"32:10",completed:false}] },
+    { id:2, title:"UI/UX Design Principles", instructor:"Michael Chen", description:"Design thinking, Figma, prototyping, and user research", icon:"fa-palette", thumb:1,
+      lessons:[{title:"Design Thinking Process",duration:"18:20",completed:false},{title:"Color Theory & Typography",duration:"25:30",completed:false},{title:"Figma Masterclass",duration:"40:15",completed:false},{title:"Prototyping & Testing",duration:"22:10",completed:false}] },
+    { id:3, title:"Data Science & Analytics", instructor:"Dr. Emily Watson", description:"Python, Pandas, Visualization, Machine Learning basics", icon:"fa-chart-line", thumb:2,
+      lessons:[{title:"Python for Data Science",duration:"30:00",completed:false},{title:"Pandas & NumPy",duration:"28:45",completed:false},{title:"Data Visualization",duration:"26:30",completed:false},{title:"Intro to Machine Learning",duration:"35:20",completed:false}] },
+    { id:4, title:"Cybersecurity Fundamentals", instructor:"Alex Rivera", description:"Learn threat analysis, encryption, network security, and ethical hacking basics", icon:"fa-shield-alt", thumb:4,
+      lessons:[{title:"Security Concepts",duration:"22:10",completed:false},{title:"Cryptography Basics",duration:"28:30",completed:false},{title:"Network Security",duration:"32:15",completed:false},{title:"Web App Security",duration:"26:40",completed:false},{title:"Ethical Hacking Intro",duration:"35:00",completed:false}] },
+    { id:5, title:"Cloud Computing (AWS)", instructor:"Priya Kapoor", description:"AWS services, EC2, S3, serverless, and cloud architecture", icon:"fa-cloud", thumb:5,
+      lessons:[{title:"Cloud Concepts",duration:"20:15",completed:false},{title:"EC2 & Compute",duration:"31:20",completed:false},{title:"S3 Storage",duration:"24:45",completed:false},{title:"Lambda & Serverless",duration:"27:30",completed:false},{title:"CloudFormation Basics",duration:"29:10",completed:false}] },
+    { id:6, title:"AI & Prompt Engineering", instructor:"Dr. James Liu", description:"Generative AI, prompt design, LLMs, and ethical AI principles", icon:"fa-robot", thumb:0,
+      lessons:[{title:"Intro to Generative AI",duration:"25:20",completed:false},{title:"Prompt Crafting",duration:"33:15",completed:false},{title:"LLM Fine-Tuning",duration:"42:10",completed:false},{title:"Ethics & Bias",duration:"28:40",completed:false},{title:"Building AI Apps",duration:"36:30",completed:false}] },
+    { id:7, title:"Mobile App Development (Flutter)", instructor:"Maria Gonzalez", description:"Build cross-platform iOS/Android apps with Flutter and Dart", icon:"fa-mobile-alt", thumb:6,
+      lessons:[{title:"Dart Fundamentals",duration:"26:30",completed:false},{title:"Flutter Widgets",duration:"34:20",completed:false},{title:"State Management",duration:"29:45",completed:false},{title:"Navigation & Routing",duration:"23:15",completed:false},{title:"Firebase Integration",duration:"31:10",completed:false}] },
+    { id:8, title:"Digital Marketing Mastery", instructor:"Olivia Park", description:"SEO, content marketing, social media, analytics, and growth strategies", icon:"fa-chart-pie", thumb:7,
+      lessons:[{title:"SEO Fundamentals",duration:"28:20",completed:false},{title:"Content Marketing",duration:"24:45",completed:false},{title:"Social Media Strategy",duration:"32:10",completed:false},{title:"Email Marketing",duration:"21:30",completed:false},{title:"Analytics & Reporting",duration:"26:15",completed:false}] }
+  ];
+
+  function cloneCourses() { return MASTER_COURSES.map(c=>({...c, lessons:c.lessons.map(l=>({...l,completed:false}))})); }
+  let currentUser = null, currentCourses = [], currentPage = 'dashboard';
+  let currentCourse = null, currentLessonIndex = 0, pageStack = [];
+
+  function saveProgress() { if (!currentUser) return; localStorage.setItem(`ef_${currentUser}`, JSON.stringify({ courses: currentCourses })); }
+  function loadUser(u) {
+    const stored = localStorage.getItem(`ef_${u}`);
+    if (stored) {
+      try {
+        const p = JSON.parse(stored);
+        if (p.courses && Array.isArray(p.courses)) {
+          currentCourses = p.courses.map(c=>({...c,lessons:c.lessons.map(l=>({...l,completed:!!l.completed}))}));
+          const ids = new Set(currentCourses.map(c=>c.id));
+          MASTER_COURSES.forEach(m=>{ if(!ids.has(m.id)) currentCourses.push({...m,lessons:m.lessons.map(l=>({...l,completed:false}))}); });
+          return;
+        }
+      } catch(e) {}
+    }
+    currentCourses = cloneCourses(); saveProgress();
+  }
+  function getCourse(id) { return currentCourses.find(c=>c.id===id); }
+  function progress(c) { if(!c||!c.lessons.length) return 0; return c.lessons.filter(l=>l.completed).length/c.lessons.length*100; }
+  function overallProgress() { const total = currentCourses.reduce((s,c)=>s+c.lessons.length,0); const done = currentCourses.reduce((s,c)=>s+c.lessons.filter(l=>l.completed).length,0); return total ? done/total*100 : 0; }
+  function completedCount() { return currentCourses.filter(c=>progress(c)===100).length; }
+  function esc(s) { return (s||'').replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]||m)); }
+  function pushPage(page, courseId=null) { const last = pageStack[pageStack.length-1]; if (last && last.page===page && last.courseId===courseId) return; pageStack.push({page,courseId}); updateFab(); }
+  function goBack() { if (pageStack.length<=1) { if (currentCourse||currentPage!=='dashboard') navigate('dashboard'); return; } pageStack.pop(); const prev = pageStack[pageStack.length-1]; if (prev.courseId) { const c = getCourse(prev.courseId); if (c) { currentCourse=c; currentLessonIndex=Math.max(0,c.lessons.findIndex(l=>!l.completed)); currentPage=prev.page; renderPlayer(); } else { currentCourse=null; navigate(prev.page); } } else { currentCourse=null; navigate(prev.page); } updateFab(); }
+  function navigate(page, courseId=null) { if (courseId) { const c = getCourse(courseId); if (c) { currentCourse=c; currentLessonIndex=Math.max(0,c.lessons.findIndex(l=>!l.completed)); currentPage=page; pushPage(page,courseId); renderPlayer(); return; } } currentCourse=null; currentPage=page; pushPage(page,null); if (page==='dashboard') renderDashboard(); else if (page==='courses') renderCourses(); else if (page==='certificates') renderCertificates(); document.querySelectorAll('.nav-link').forEach(l=>{ l.classList.toggle('active', l.dataset.page===page); }); }
+  function updateFab() { const fab = document.getElementById('floatingBackBtn'); fab.classList.toggle('visible', !(!currentCourse && currentPage==='dashboard' && pageStack.length<=1)); }
+  function breadcrumb() { const isDash = !currentCourse && currentPage==='dashboard'; if (isDash && pageStack.length<=1) return ''; const label = currentCourse ? esc(currentCourse.title) : currentPage==='dashboard' ? 'Dashboard' : currentPage==='courses' ? 'All Courses' : 'Certificates'; return `<div class="breadcrumb"><button class="back-btn" id="inlineBack"><i class="fas fa-arrow-left"></i> Back</button><span class="breadcrumb-sep">›</span><span class="breadcrumb-current">${label}</span></div>`; }
+  function attachBack() { document.getElementById('inlineBack')?.addEventListener('click', goBack); }
+  const STAT_COLORS = ['var(--accent)','var(--gold)','var(--success)','var(--accent-2)'];
+  function courseCard(c, showDesc=false) { const pct = progress(c); const thumbClass = THUMB_CLASSES[c.thumb%THUMB_CLASSES.length]; const iconColor = ICON_COLORS[c.thumb%ICON_COLORS.length]; const completedLessons = c.lessons.filter(l=>l.completed).length; return `<div class="course-card" onclick="navigate('courses',${c.id})"><div class="course-thumb"><div class="course-thumb-bg ${thumbClass}"></div><div class="course-thumb-icon" style="color:${iconColor}"><i class="fas ${c.icon}"></i></div><div class="course-progress-bar-thin"><div class="course-progress-fill" style="width:${pct}%"></div></div></div><div class="course-body"><div class="course-meta"><span class="course-instructor">${esc(c.instructor)}</span><span class="course-lessons-count">${c.lessons.length} lessons</span></div><div class="course-title">${esc(c.title)}</div>${showDesc ? `<div class="course-description">${esc(c.description)}</div>` : ''}<div class="course-footer"><div class="progress-text"><strong>${Math.round(pct)}%</strong> — ${completedLessons}/${c.lessons.length} done</div><button class="btn btn-primary" style="padding:0.45rem 1rem;font-size:0.8rem;" onclick="event.stopPropagation();navigate('courses',${c.id})">${pct===0?'Start':'Continue'} <i class="fas fa-arrow-right"></i></button></div></div></div>`; }
+  function renderDashboard() { const el = document.getElementById('dashboardContent'); const total = currentCourses.reduce((s,c)=>s+c.lessons.length,0); const done = currentCourses.reduce((s,c)=>s+c.lessons.filter(l=>l.completed).length,0); const op = overallProgress(), cc = completedCount(); el.innerHTML = `${breadcrumb()}<div class="hero"><div class="hero-label"><i class="fas fa-bolt"></i> Welcome back</div><h1>Hello, ${esc(currentUser)} 👋</h1><p>Keep the momentum going. You're ${Math.round(op)}% through your learning journey.</p></div><div class="stats-grid">${[{icon:'fa-book-open',val:`${done}/${total}`,label:'Lessons Done',ci:0},{icon:'fa-trophy',val:`${cc}/${currentCourses.length}`,label:'Courses Completed',ci:1},{icon:'fa-chart-line',val:`${Math.round(op)}%`,label:'Overall Progress',ci:2},{icon:'fa-certificate',val:`${cc}`,label:'Certificates Earned',ci:3}].map(s=>`<div class="stat-card" style="--stat-color:${STAT_COLORS[s.ci]}"><div class="stat-icon" style="color:${STAT_COLORS[s.ci]}"><i class="fas ${s.icon}"></i></div><div class="stat-value">${s.val}</div><div class="stat-label">${s.label}</div></div>`).join('')}</div><div class="section-header"><h2 class="section-title">Continue Learning</h2><span class="section-count">${currentCourses.length} courses</span></div><div class="course-grid">${currentCourses.map(c=>courseCard(c)).join('')}</div>`; attachBack(); }
+  function renderCourses() { const el = document.getElementById('dashboardContent'); el.innerHTML = `${breadcrumb()}<div class="section-header"><h2 class="section-title"><i class="fas fa-graduation-cap"></i> All Courses</h2><span class="section-count">${currentCourses.length} courses</span></div><div class="course-grid">${currentCourses.map(c=>courseCard(c,true)).join('')}</div>`; attachBack(); }
+  function renderCertificates() { const el = document.getElementById('dashboardContent'); const earned = currentCourses.filter(c=>progress(c)===100); const inProg = currentCourses.filter(c=>progress(c)!==100); el.innerHTML = `${breadcrumb()}<div class="section-header"><h2 class="section-title"><i class="fas fa-certificate"></i> Certificates</h2><span class="section-count">${earned.length} earned</span></div>${earned.length===0 ? `<div class="empty-state"><i class="fas fa-award"></i><h3>No certificates yet</h3><p>Complete a course to unlock your first certificate!</p></div>` : `<div class="course-grid">${earned.map(c=>`<div class="cert-card"><i class="fas fa-certificate cert-icon"></i><h3>${esc(c.title)}</h3><p>Awarded to <strong>${esc(currentUser)}</strong></p><p style="font-size:0.78rem;color:var(--text-dim);">${new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}</p><div><span class="badge badge-gold"><i class="fas fa-check-circle"></i> Verified</span></div><button class="btn btn-outline" style="margin-top:1.25rem;" onclick="downloadCert(${c.id})"><i class="fas fa-download"></i> Download PDF</button></div>`).join('')}</div>`}${inProg.length>0 ? `<div class="section-header" style="margin-top:2rem"><h2 class="section-title">In Progress</h2><span class="section-count">${inProg.length} courses</span></div>${inProg.map(c=>`<div class="in-progress-row" onclick="navigate('courses',${c.id})"><div class="row-icon ${THUMB_CLASSES[c.thumb%THUMB_CLASSES.length]}" style="color:${ICON_COLORS[c.thumb%ICON_COLORS.length]}"><i class="fas ${c.icon}"></i></div><div class="row-info"><div class="row-name">${esc(c.title)}</div><div class="progress-mini"><div class="progress-mini-bar"><div class="progress-mini-fill" style="width:${progress(c)}%"></div></div><span class="progress-mini-pct">${Math.round(progress(c))}%</span></div></div><i class="fas fa-chevron-right" style="color:var(--text-dim);font-size:0.8rem;"></i></div>`).join('')}` : ''}`; attachBack(); }
+  function renderPlayer() { const el = document.getElementById('dashboardContent'); const c = currentCourse; const l = c.lessons[currentLessonIndex]; if (!c || !l) return; const pct = progress(c); el.innerHTML = `${breadcrumb()}<div class="player-layout"><div><div class="video-wrap"><video id="courseVideo" controls autoplay><source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"></video></div><div class="lesson-meta"><h2>${esc(l.title)}</h2><p><i class="fas fa-clock"></i> ${l.duration} &nbsp;·&nbsp; ${esc(c.title)}</p></div><div class="lesson-nav"><button id="prevBtn" class="btn btn-ghost" ${currentLessonIndex===0?'disabled':''}><i class="fas fa-chevron-left"></i> Prev</button><button id="completeBtn" class="${l.completed?'btn btn-done':'btn btn-primary'}">${l.completed ? '<i class="fas fa-check"></i> Completed' : '<i class="fas fa-check-circle"></i> Mark Complete'}</button><button id="nextBtn" class="btn btn-outline">Next <i class="fas fa-chevron-right"></i></button></div></div><div class="lesson-sidebar"><div class="sidebar-header"><h3>${esc(c.title)}</h3><div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.5rem;">${Math.round(pct)}% complete</div><div class="sidebar-progress-bar"><div class="sidebar-progress-fill" style="width:${pct}%"></div></div></div>${c.lessons.map((ll,i)=>`<div class="lesson-item ${ll.completed?'completed':''} ${i===currentLessonIndex?'active':''}" onclick="jumpLesson(${i})"><div class="lesson-check">${ll.completed?'<i class="fas fa-check"></i>':`<span style="font-size:0.7rem;font-weight:600;">${i+1}</span>`}</div><div class="lesson-text"><div class="lesson-name">${esc(ll.title)}</div><div class="lesson-dur">${ll.duration}</div></div></div>`).join('')}</div></div>`; attachBack(); document.getElementById('completeBtn')?.addEventListener('click',()=>{ if (!c.lessons[currentLessonIndex].completed) { c.lessons[currentLessonIndex].completed=true; saveProgress(); renderPlayer(); } }); document.getElementById('prevBtn')?.addEventListener('click',()=>{ if(currentLessonIndex>0){currentLessonIndex--;renderPlayer();} }); document.getElementById('nextBtn')?.addEventListener('click',()=>{ if (currentLessonIndex<c.lessons.length-1) { currentLessonIndex++; renderPlayer(); } else { const allDone = c.lessons.every(l=>l.completed); if (allDone) showToast('🎉 Course complete! Certificate unlocked.'); else showToast('Mark all lessons complete to earn your certificate!'); } }); }
+  function showToast(msg) { const t = document.createElement('div'); t.style.cssText = `position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--bg-elevated);border:1px solid var(--border);color:var(--text);padding:0.75rem 1.5rem;border-radius:99px;font-size:0.88rem;font-weight:500;z-index:500;box-shadow:0 8px 32px rgba(0,0,0,0.4);animation:slideUp 0.3s ease;`; t.textContent = msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 3500); }
+  window.navigate = navigate; window.jumpLesson = (i) => { currentLessonIndex=i; renderPlayer(); }; window.downloadCert = (id) => { const c = getCourse(id); showToast(`📜 "${c?.title}" certificate download — demo only.`); };
+  function showAuth() { const m = document.createElement('div'); m.className = 'modal-overlay'; m.innerHTML = `<div class="modal-box"><div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem;"><div class="logo-icon"><i class="fas fa-graduation-cap"></i></div><h2>Sign in to EduFlow</h2></div><p class="hint">Any username will work. Each account has isolated progress — new accounts start fresh.</p><div class="input-group"><input id="authUser" type="text" placeholder="Username" autocomplete="off" autofocus></div><div class="input-group"><input id="authPass" type="password" placeholder="Password (any)"></div><button id="authSubmit" class="btn btn-primary" style="width:100%;justify-content:center;padding:0.8rem;">Continue <i class="fas fa-arrow-right"></i></button></div>`; document.body.appendChild(m); m.addEventListener('click',e=>{ if(e.target===m) m.remove(); }); document.getElementById('authUser').focus(); document.getElementById('authSubmit').addEventListener('click',()=>{ const u = document.getElementById('authUser').value.trim(); if (!u) { document.getElementById('authUser').focus(); return; } currentUser=u; loadUser(u); pageStack=[]; currentCourse=null; currentPage='dashboard'; updateAuthUI(); navigate('dashboard'); m.remove(); }); document.getElementById('authUser').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('authSubmit').click(); }); document.getElementById('authPass').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('authSubmit').click(); }); }
+  function logout() { currentUser=null; currentCourses=[]; currentCourse=null; pageStack=[]; updateAuthUI(); document.getElementById('dashboardContent').classList.add('hide'); document.getElementById('authRequired').classList.remove('hide'); updateFab(); }
+  function updateAuthUI() { const show = !!currentUser; document.getElementById('authRequired').classList.toggle('hide',show); document.getElementById('dashboardContent').classList.toggle('hide',!show); document.getElementById('authNavBtn').classList.toggle('hide',show); document.getElementById('logoutNavBtn').classList.toggle('hide',!show); }
+  document.getElementById('authNavBtn').addEventListener('click', showAuth); document.getElementById('logoutNavBtn').addEventListener('click', logout); document.getElementById('ctaAuthBtn').addEventListener('click', showAuth); document.getElementById('floatingBackBtn').addEventListener('click', goBack); document.querySelectorAll('.nav-link').forEach(l=>{ l.addEventListener('click',()=>{ if(!currentUser){showAuth();return;} navigate(l.dataset.page); }); });
+  updateAuthUI();
+</script>
+</body>
+</html>
